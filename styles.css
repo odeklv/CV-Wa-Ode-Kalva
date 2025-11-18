@@ -1,0 +1,279 @@
+:root {
+  --bg: #f9fafb;
+  --border: #d7dee5;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #e7f1ff;
+  --primary: #1d4ed8;
+}
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+.bar {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  margin: 16px;
+  background: white;
+}
+.bar .wrap { padding: 16px 12px 20px; }
+.title {
+  text-align: center;
+  margin: 8px 0 14px;
+  font-weight: 700;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.tab:hover { border-color: var(--primary); }
+.tab.active {
+  background: var(--accent);
+  border-color: #bfd6ff;
+}
+
+.page { display: none; }
+.page.visible { display: block; }
+
+.two-cols {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 24px;
+  align-items: start;
+}
+.left h2 { margin-top: 0; }
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 6px;
+}
+.chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  font-size: .95rem;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--primary); }
+.chip.active {
+  background: var(--accent);
+  border-color: #bfd6ff;
+}
+.contact .socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-right: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+.socials a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.socials a svg { width: 20px; height: 20px; }
+.social-btn.linkedin { color: #0a66c2; }
+.social-btn.instagram { color: #d6249f; }
+.social-btn.whatsapp { color: #25D366; }
+.photo {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  width: 220px; height: 260px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.edu-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.edu-title { font-weight: 600; }
+.edu-sub { color: var(--muted); }
+.edu-time { color: var(--muted); font-style: italic; }
+/* Baris jurusan - tahun sejajar */
+.edu-row { display: flex; justify-content: space-between; align-items: center; }
+
+/* Kartu pengalaman kerja */
+.work-card { border: 1.5px solid var(--border); border-radius: 12px; background: white; padding: 12px 14px; margin-bottom: 12px; }
+.work-title { margin: 0; font-size: 1.1rem; }
+.work-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.work-divisi { color: var(--muted); }
+.work-time { color: var(--muted); font-style: italic; }
+
+.exp-panels .panel { display: none; }
+.exp-panels .panel.visible { display: block; }
+.bullets { padding-left: 18px; }
+.bullets li { margin-bottom: 6px; }
+.bullets.compact li { margin-bottom: 2px; }
+
+.footer { text-align: center; color: var(--muted); }
+
+/* Tampilan baru untuk sertifikasi */
+/* --- Bagian CSS yang perlu diperbaiki/dikonfirmasi --- */
+
+/* Tampilan baru untuk sertifikasi */
+/* =======================================================
+   PERBAIKAN CSS UNTUK BAGIAN SERTIFIKASI
+   ======================================================= */
+
+/* Tampilan grid untuk menampung kartu-kartu sertifikasi */
+.cert-grid {
+    display: grid;
+    /* Membuat grid responsif: 2 kolom di desktop/tablet, minimum lebar kolom 300px */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Kartu individual untuk setiap sertifikasi */
+.cert-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    overflow: hidden;
+
+    /* Penting: Tentukan TINGGI KARTU yang konsisten */
+    /* Anda bisa menyesuaikan nilai 480px ini sesuai selera Anda */
+    height: 480px; 
+    
+    /* Atur tata letak konten (gambar di atas, teks di bawah) */
+    display: flex; 
+    flex-direction: column; 
+    align-items: stretch; /* Agar lebar elemen anak mengikuti lebar kartu */
+}
+
+/* Styling untuk tag gambar di dalam kartu */
+.cert-item img {
+    width: 100%; /* Mengisi lebar kartu sepenuhnya */
+    height: 85%; /* Gambar mengambil 85% tinggi kartu */
+    
+    /* Membuat gambar mengisi area 85% dan terpotong secara proporsional. 
+       Ini yang membuat kartu terlihat rapi dan seragam tingginya. */
+    object-fit: cover; 
+    display: block;
+}
+
+/* Styling untuk bagian deskripsi teks di bawah gambar */
+.cert-body { 
+    padding: 10px 12px; 
+    height: 15%; /* Sisa 15% untuk deskripsi */
+    
+    /* Mengatur dan meratakan teks */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Teks deskripsi rata tengah secara vertikal */
+    
+    border-top: 1px solid var(--border); /* Garis pemisah antara gambar dan teks */
+}
+
+.cert-link { 
+    color: var(--primary); 
+    text-decoration: none; 
+    font-weight: 600; 
+}
+.cert-link:hover { 
+    text-decoration: underline; 
+}
+.cert-title { 
+    margin-top: 6px; 
+    font-weight: 500; 
+}
+
+@media (max-width: 720px) {
+    
+    .cert-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .cert-item {
+        height: 400px; /* Sesuaikan tinggi kartu di mobile */
+    }
+    
+    /* ... (Pastikan .skill-grid dan .two-cols juga sudah Anda sesuaikan) ... */
+    .skill-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .two-cols { grid-template-columns: 1fr; }
+}
+.cert-link { color: var(--primary); text-decoration: none; font-weight: 600; }
+.cert-link:hover { text-decoration: underline; }
+.cert-title { margin-top: 6px; font-weight: 500; }
+
+
+/* Tampilan baru untuk keahlian */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.skill-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  padding: 16px;
+  text-align: center;
+}
+
+.skill-content {
+  font-weight: 500;
+}
+
+/* Tampilan baru untuk proyek */
+/* Struktur baru: proj-card, proj-title, proj-time di bawah judul */
+.proj-card { border: 1.5px solid var(--border); border-radius: 12px; background: white; padding: 12px 14px; margin-bottom: 12px; }
+.proj-title { margin: 0; font-size: 1.1rem; }
+.proj-time { color: var(--muted); font-style: italic; }
+
+/* Tampilan baru untuk organisasi */
+.org-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+/* Struktur baru: judul atas, baris divisi - tahun sejajar */
+.org-title { margin: 0; font-size: 1.1rem; }
+.org-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.org-divisi { color: var(--muted); }
+.org-time { color: var(--muted); font-style: italic; }
+
+@media (max-width: 720px) {
+  .two-cols { grid-template-columns: 1fr; }
+  .photo { margin: 0; }
+  .wrap { padding: 12px; }
+  .cert-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .skill-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
